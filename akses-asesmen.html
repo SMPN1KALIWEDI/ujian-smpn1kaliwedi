@@ -489,6 +489,14 @@
   .rk-wrap td.rk-alpa{background:#FDECEC !important;color:#C43A3A;font-weight:800}
   .rk-wrap td.rk-belum{color:#A9B1C2}
   .rk-wrap td.rk-pct{font-weight:800}
+
+  /* ===== Jam ke (absensi) ===== */
+  .abs-jam{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .abs-jam-label{font-size:11.5px;font-weight:700;color:var(--navy-800);text-transform:uppercase;letter-spacing:.4px}
+  .abs-jam-btns{display:flex;gap:6px;flex-wrap:wrap}
+  .abs-jam-btn{min-width:44px;height:44px;border-radius:12px;border:2px solid var(--ring-track);background:#FAFBFD;color:var(--navy-800);font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:transform .1s}
+  .abs-jam-btn:active{transform:scale(.94)}
+  .abs-jam-btn.aktif{background:linear-gradient(135deg,var(--teal-500),var(--navy-800));border-color:transparent;color:#fff}
 </style>
 </head>
 <body>
@@ -1031,6 +1039,8 @@
         <div class="abs-counter belum"><b id="absBelum">0</b><small>belum</small></div>
       </div>
     </div>
+
+    <div class="abs-jam"><span class="abs-jam-label">Jam ke</span><div class="abs-jam-btns" id="absJamBtns"></div></div>
 
     <button id="btnScanAbsensi" class="btn btn-primary" style="width:100%">📷 Scan QR Kartu Peserta</button>
     <div id="qrReaderAbsensiWrap" style="margin-top:10px;display:none">
@@ -1906,6 +1916,23 @@ function tanggalHariIniAbs(){ const d = new Date(); return `${d.getFullYear()}-$
 function sekarangStrAbs(){ const d = new Date(); return `${tanggalHariIniAbs()} ${dua(d.getHours())}:${dua(d.getMinutes())}:${dua(d.getSeconds())}`; }
 
 function kunciDraftAbs(){ return tanggalHariIniAbs() + '|' + tipeLokasiTerpilih() + '|' + els.inputLokasi.value.trim(); }
+
+/* ---- Jam ke: mode Ruang = jam ke 1–2, mode Kelas = jam ke 1–8.
+   Siswa boleh absen lagi selama jam ke-nya berbeda. ---- */
+const KUNCI_JAM_ABS = 'absensiJamKeV1';
+let jamKeAbs = 1;
+function jamKeMaksAbs(){ return tipeLokasiTerpilih() === 'kelas' ? 8 : 2; }
+function jamKeDari(d){ return String((d && d.jam) || '1'); }       // data lama tanpa jam dianggap jam ke 1
+function muatJamKeAbs(){
+  const tersimpan = parseInt(localStorage.getItem(KUNCI_JAM_ABS + '|' + tipeLokasiTerpilih()) || '1', 10);
+  jamKeAbs = (tersimpan >= 1 && tersimpan <= jamKeMaksAbs()) ? tersimpan : 1;
+}
+function renderJamKeAbsensi(){
+  if (jamKeAbs < 1 || jamKeAbs > jamKeMaksAbs()) jamKeAbs = 1;
+  let h = '';
+  for (let n = 1; n <= jamKeMaksAbs(); n++) h += `<button type="button" class="abs-jam-btn${n === jamKeAbs ? ' aktif' : ''}" data-jam="${n}">${n}</button>`;
+  absEl('absJamBtns').innerHTML = h;
+}
 function bacaSemuaDraftAbs(){ try { return JSON.parse(localStorage.getItem(KUNCI_ABSENSI_DRAFT) || '{}') || {}; } catch(e){ return {}; } }
 function bacaDraftAbs(){ return bacaSemuaDraftAbs()[kunciDraftAbs()] || []; }
 function tulisDraftAbs(arr){
@@ -2043,14 +2070,16 @@ function popupAbsensi(tipe, judul, sub){
 }
 
 function renderAbsensi(){
+  renderJamKeAbsensi();
   const roster = rosterAbsensi();
-  const draft = bacaDraftAbs();
+  const draftSemua = bacaDraftAbs();                                    // semua jam ke (untuk tombol Simpan)
+  const draft = draftSemua.filter(d => jamKeDari(d) === String(jamKeAbs));  // jam ke yang sedang dipilih
   const hadirMap = new Map(draft.map(d => [normNisnAbs(d.nisn), d]));
   const mode = tipeLokasiTerpilih();
 
   absEl('absLokasi').textContent = lokasiUntukDisimpan() || '-';
   absEl('absSub').textContent = roster.length
-    ? `${roster.length} peserta terdaftar · ${tanggalHariIniAbs()}`
+    ? `${roster.length} peserta terdaftar · ${tanggalHariIniAbs()} · jam ke ${jamKeAbs}`
     : (pesertaSemuaAbs ? `Tidak ada peserta terdaftar di ${mode === 'kelas' ? 'kelas' : 'ruang'} ini (data peserta: ${pesertaSemuaAbs.length} baris, sumber: ${sumberPesertaAbs})` : 'Memuat daftar peserta…');
   const rosterNisn = new Set(roster.map(p => normNisnAbs(p.nisn)));
   const hadirDiRoster = draft.filter(d => rosterNisn.has(normNisnAbs(d.nisn))).length;
@@ -2058,7 +2087,7 @@ function renderAbsensi(){
   absEl('absTotal').textContent = roster.length;
   absEl('absBelum').textContent = Math.max(0, roster.length - hadirDiRoster);
 
-  const belumTersimpan = draft.filter(d => !d.saved).length;
+  const belumTersimpan = draftSemua.filter(d => !d.saved).length;
   absEl('btnSimpanAbsensiLabel').textContent = `💾 Simpan Absensi (${belumTersimpan})`;
   absEl('btnSimpanAbsensi').disabled = belumTersimpan === 0;
 
@@ -2122,10 +2151,10 @@ function tambahHadirAbsensi(nisnMentah, sumber){
   const n = normNisnAbs(siswa.nisn);
 
   const draft = bacaDraftAbs();
-  const sudah = draft.find(d => normNisnAbs(d.nisn) === n);
+  const sudah = draft.find(d => normNisnAbs(d.nisn) === n && jamKeDari(d) === String(jamKeAbs));
   if (sudah){
-    setFeedbackAbs(`ℹ️ ${siswa.nama} sudah tercatat hadir (${String(sudah.ts).slice(11, 16)}).`, ''); bunyiAbsensi(false);
-    popupAbsensi('info', `${siswa.nama} sudah hadir`, `tercatat pukul ${String(sudah.ts).slice(11, 16)}`); return false;
+    setFeedbackAbs(`ℹ️ ${siswa.nama} sudah tercatat hadir di jam ke ${jamKeAbs} (${String(sudah.ts).slice(11, 16)}).`, ''); bunyiAbsensi(false);
+    popupAbsensi('info', `${siswa.nama} sudah hadir`, `jam ke ${jamKeAbs} · tercatat pukul ${String(sudah.ts).slice(11, 16)}`); return false;
   }
 
   const mode = tipeLokasiTerpilih();
@@ -2150,12 +2179,12 @@ function tambahHadirAbsensi(nisnMentah, sumber){
   draft.push({
     nisn: siswa.nisn, nama: siswa.nama, kelas: siswa.kls,
     ruang: mode === 'kelas' ? siswa.ruang : lokasi,   // RUANG = tempat siswa benar-benar hadir
-    asal, ts: sekarangStrAbs(), saved: false
+    asal, ts: sekarangStrAbs(), jam: String(jamKeAbs), saved: false
   });
   tulisDraftAbs(draft);
-  setFeedbackAbs(`✅ ${siswa.nama} — kelas ${siswa.kls}`, 'ok');
+  setFeedbackAbs(`✅ ${siswa.nama} — kelas ${siswa.kls} · jam ke ${jamKeAbs}`, 'ok');
   bunyiAbsensi(true);
-  popupAbsensi('ok', siswa.nama, `Kelas ${siswa.kls} · hadir ✓`);
+  popupAbsensi('ok', siswa.nama, `Kelas ${siswa.kls} · jam ke ${jamKeAbs} · hadir ✓`);
   renderAbsensi();
   return true;
 }
@@ -2178,14 +2207,14 @@ async function simpanAbsensi(){
         action: 'simpanAbsensi',
         pengawas: namaPengawasAktif,
         lokasi: lokasiUntukDisimpan(),
-        rows: kirim.map(d => ({ timestamp: d.ts, nisn: d.nisn, nama: d.nama, kelas: d.kelas, ruang: d.ruang }))
+        rows: kirim.map(d => ({ timestamp: d.ts, nisn: d.nisn, nama: d.nama, kelas: d.kelas, ruang: d.ruang, jam: jamKeDari(d) }))
       })
     });
     const json = await res.json();
     if (json.status !== 'ok') throw new Error(json.message || 'Gagal menyimpan');
 
-    const kunciKirim = new Set(kirim.map(d => normNisnAbs(d.nisn)));
-    tulisDraftAbs(draft.map(d => kunciKirim.has(normNisnAbs(d.nisn)) ? Object.assign({}, d, { saved: true }) : d));
+    const kunciKirim = new Set(kirim.map(d => normNisnAbs(d.nisn) + '|' + jamKeDari(d)));
+    tulisDraftAbs(draft.map(d => kunciKirim.has(normNisnAbs(d.nisn) + '|' + jamKeDari(d)) ? Object.assign({}, d, { saved: true }) : d));
     st.textContent = `✅ ${json.tersimpan} data tersimpan ke sheet` + (json.duplikat ? ` (${json.duplikat} sudah ada sebelumnya, dilewati)` : '') + '.';
     st.className = 'status-msg ok';
   } catch (err){
@@ -2285,16 +2314,26 @@ absEl('btnTambahAbsensi').addEventListener('click', () => {
   if (tambahHadirAbsensi(inp.value)) inp.value = '';
 });
 absEl('inputNisnAbsensi').addEventListener('keydown', (e) => { if (e.key === 'Enter') absEl('btnTambahAbsensi').click(); });
+absEl('absJamBtns').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-jam]');
+  if (!b) return;
+  jamKeAbs = parseInt(b.getAttribute('data-jam'), 10);
+  try { localStorage.setItem(KUNCI_JAM_ABS + '|' + tipeLokasiTerpilih(), String(jamKeAbs)); } catch (err) {}
+  setFeedbackAbs('', '');
+  renderAbsensi();
+});
+
 absEl('absDaftar').addEventListener('click', (e) => {
   const b = e.target.closest('[data-undo]');
   if (!b) return;
   const n = b.getAttribute('data-undo');
   const draft = bacaDraftAbs();
-  const d = draft.find(x => normNisnAbs(x.nisn) === n && !x.saved);
+  const cocok = x => normNisnAbs(x.nisn) === n && !x.saved && jamKeDari(x) === String(jamKeAbs);
+  const d = draft.find(cocok);
   if (!d) return;
-  if (!window.confirm(`Batalkan kehadiran ${d.nama}?`)) return;
-  tulisDraftAbs(draft.filter(x => x !== d && !(normNisnAbs(x.nisn) === n && !x.saved)));
-  setFeedbackAbs(`Kehadiran ${d.nama} dibatalkan.`, '');
+  if (!window.confirm(`Batalkan kehadiran ${d.nama} (jam ke ${jamKeAbs})?`)) return;
+  tulisDraftAbs(draft.filter(x => !cocok(x)));
+  setFeedbackAbs(`Kehadiran ${d.nama} jam ke ${jamKeAbs} dibatalkan.`, '');
   renderAbsensi();
 });
 
@@ -2307,6 +2346,7 @@ els.cardAbsensi.addEventListener('click', async () => {
   absEl('screenAbsensi').classList.remove('hidden');
   absEl('absSimpanStatus').textContent = '';
   setFeedbackAbs('', '');
+  muatJamKeAbs();
   renderAbsensi();
   try {
     await muatPesertaAbsensi(true);

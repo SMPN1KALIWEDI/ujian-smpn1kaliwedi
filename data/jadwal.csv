@@ -4,7 +4,7 @@ TANGGAL,KODE,PRIORITAS,MULAI,SELESAI,MAPEL,LINK
 11/30/2026,BIND9,9,7:30,9:00,BAHASA INDONESIA,https://docs.google.com/forms/d/e/1FAIpQLSc3XjRAqMmszGIV9_LL1tWXHMNM58XZdpSnhSv7U3nV79QHRg/viewform?usp=pp_url&entry.1895781166=BIND9&entry.1291555608=KODE
 11/30/2026,PAI7,7,9:30,11:00,PAI-BP,https://docs.google.com/forms/d/e/1FAIpQLSd3nt3qHFgFb8PsIocasXpzxGNoWtRSjhK2pippuU0KnA4yQA/viewform?usp=pp_url&entry.769763984=PAI7&entry.248377440=KODE
 11/30/2026,PAI8,8,9:30,11:00,PAI-BP,https://docs.google.com/forms/d/e/1FAIpQLSeX5MXPF-IfuB_K6goZCD_H5bhMIVm4SWMGtHe5zwGl2b0M-A/viewform?usp=pp_url&entry.1795908872=PAI8&entry.992050751=KODE
-11/30/2026,PAIBP9,9,9:30,11:00,PAIBP,https://docs.google.com/forms/d/e/1FAIpQLSeEiQ-FbXfQbq9t8Bm-DiyuEjhC-VsRMmp--oWAOxKNU4t64Q/viewform?usp=pp_url&entry.665704505=PAIBP9&entry.1286321539=KODE
+11/30/2026,PAIBP9,9,9:30,11:00,PAI-BP,https://docs.google.com/forms/d/e/1FAIpQLSeEiQ-FbXfQbq9t8Bm-DiyuEjhC-VsRMmp--oWAOxKNU4t64Q/viewform?usp=pp_url&entry.665704505=PAIBP9&entry.1286321539=KODE
 12/1/2026,MAT7,7,7:30,9:00,MATEMATIKA,https://docs.google.com/forms/d/e/1FAIpQLSd-hnM-rZE7AoKcm4jtGmHcAHtVTHldmq8B1wN1XrpkweRZcQ/viewform?usp=pp_url&entry.1790149399=MAT7&entry.225624401=KODE
 12/1/2026,MAT8,8,7:30,9:00,MATEMATIKA,https://docs.google.com/forms/d/e/1FAIpQLSdLmFh_V6s67CxyQ-XCuN-F4zNVLl3iAndScTl1grcrm7zW_g/viewform?usp=pp_url&entry.151621721=MAT8&entry.1036026294=KODE
 12/1/2026,MAT9,9,7:30,9:00,MATEMATIKA,https://docs.google.com/forms/d/e/1FAIpQLSf8ZWOR6CDuZR3lt9LBidEX2zF56J2usE-CYPbP5eUeANhEhA/viewform?usp=pp_url&entry.1838943947=MAT9&entry.1372224651=KODE
@@ -26,9 +26,9 @@ TANGGAL,KODE,PRIORITAS,MULAI,SELESAI,MAPEL,LINK
 12/4/2026,IPS7,7,9:30,11:00,IPS,https://docs.google.com/forms/d/e/1FAIpQLSei4B3wNdh-4iFXNfVpmWu9anbTzfudPVtsPasC2xRqRc-xBA/viewform?usp=pp_url&entry.1189828529=IPS7&entry.1293077491=KODE
 12/4/2026,IPS8,8,9:30,11:00,IPS,https://docs.google.com/forms/d/e/1FAIpQLScqNlCrB98MKWOvpA6AyMmFr3u9pxSp8FM5VXk_7fQu6opiPg/viewform?usp=pp_url&entry.745421001=IPS8&entry.1960712111=KODE
 12/4/2026,IPS9,9,9:30,11:00,IPS,https://docs.google.com/forms/d/e/1FAIpQLSddKDWqUzg2N_jOgNTNp8C-rrw-9oBuqm0VisFjnTYF1nfH4A/viewform?usp=pp_url&entry.1461140829=IPS9&entry.19018904=KODE
-12/5/2026,SR7,7,7:30,9:00,SENI RUPA,https://docs.google.com/forms/d/e/1FAIpQLScY2XPx3bGjK5AC5k1RHvEGGfSDU4zNe15Jiz0pNi3K_l_KGg/viewform?usp=pp_url&entry.13883507=SR7&entry.248928200=KODE
-12/5/2026,PRAK8,8,7:30,9:00,PRAKARYA,https://docs.google.com/forms/d/e/1FAIpQLSelAsl7T2j4OVU2Pothj_5Y1jrnxiSddMkFt0pF2mwjWcVIWA/viewform?usp=pp_url&entry.1282086849=PRAK8&entry.2093573053=KODE
-12/5/2026,PRAK9,9,7:30,9:00,PRAKARYA,https://docs.google.com/forms/d/e/1FAIpQLSeB9M8MMjka7NaZ77Tmd9cm0KScvxPrlHzHivuzdutsVfWIGQ/viewform?usp=pp_url&entry.1554718313=PRAK9&entry.1467873718=KODE
+12/5/2026,SR7,7,7:30,9:00,PRAKARYA/SENI,https://docs.google.com/forms/d/e/1FAIpQLScY2XPx3bGjK5AC5k1RHvEGGfSDU4zNe15Jiz0pNi3K_l_KGg/viewform?usp=pp_url&entry.13883507=SR7&entry.248928200=KODE
+12/5/2026,PRAK8,8,7:30,9:00,PRAKARYA/SENI,https://docs.google.com/forms/d/e/1FAIpQLSelAsl7T2j4OVU2Pothj_5Y1jrnxiSddMkFt0pF2mwjWcVIWA/viewform?usp=pp_url&entry.1282086849=PRAK8&entry.2093573053=KODE
+12/5/2026,PRAK9,9,7:30,9:00,PRAKARYA/SENI,https://docs.google.com/forms/d/e/1FAIpQLSeB9M8MMjka7NaZ77Tmd9cm0KScvxPrlHzHivuzdutsVfWIGQ/viewform?usp=pp_url&entry.1554718313=PRAK9&entry.1467873718=KODE
 12/5/2026,BCER7,7,9:30,11:00,BASA CERBON,https://docs.google.com/forms/d/e/1FAIpQLSfS88f3jdtXQtAc9LzkL6uNKlefY8kbRH6mecSGroU103n58A/viewform?usp=pp_url&entry.689703241=BCER7&entry.2141449604=KODE
 12/5/2026,BCER8,8,9:30,11:00,BASA CERBON,https://docs.google.com/forms/d/e/1FAIpQLSf3tW29-iBgARHKJTktCnnwUfD_kPgm7c5ys6KAJa3l9lTBDw/viewform?usp=pp_url&entry.100785590=BCER8&entry.1398415108=KODE
 12/5/2026,BCER9,9,9:30,11:00,BASA CERBON,https://docs.google.com/forms/d/e/1FAIpQLSdg6IEktDeX5RGYU5iHacyJamHSUy-DVuj6tq_FqJKaWu7yUw/viewform?usp=pp_url&entry.1544182928=BCER9&entry.1074101945=KODE
